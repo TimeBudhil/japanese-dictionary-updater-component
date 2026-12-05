@@ -6,16 +6,15 @@ Every other task is a row in the app-wide
 rows R12–R15, S8–S12, S25–S28), whose status tags track progress (U17). How things work: [`CONTEXT.md`](./CONTEXT.md).
 Done work and old decisions: [`HISTORY.md`](./HISTORY.md) (not read by default).
 
-_Last updated: 2026-11-23_
+_Last updated: 2026-12-05_
 
 ## Next session
 
 - **Where we are:** all four spokes work and are tested. The schema is Flyway V1–V5. Not deployed.
-- **Next:** X5 and X12 are built without Docker (HISTORY.md); their ITs still need a Docker run. The dictionary service's session builds
-  them here and then its side, updater committed first (U18). Without Docker they reach 🔵. With
-  Docker, the service's phase 01 doc (`docs/phases/01-name-search-and-integration-tests/phase.md`, Further Notes) has the snapshot and seed steps.
-- Housekeeping: an old stash `docker-verification-2026-11-14` on `main` holds dropped fixes; it can
-  be deleted with `git stash drop`.
+- **Next:** nothing is waiting on the updater. X5 and X12 are verified: `./mvnw verify` is green, and the
+  service's phase 01 checked them on a fresh full load and on seed data (its HISTORY.md). The
+  next updater work comes from an open `X<n>` below; the service's
+  [`docs/JUMPPOINT.md`](../../japanese-dictionary-services/docs/JUMPPOINT.md) names the phase that needs it.
 
 ## Tasks for the dictionary service
 
