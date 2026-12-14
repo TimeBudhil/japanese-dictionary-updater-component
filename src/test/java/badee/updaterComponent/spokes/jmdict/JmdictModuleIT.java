@@ -74,9 +74,9 @@ class JmdictModuleIT extends IntegrationTest {
 		assertEquals(List.of("日本語:true", "にほんご:false"), jdbc.queryForList(
 				"SELECT text || ':' || kanji FROM reading WHERE ent_seq = 1000001 ORDER BY kanji DESC",
 				String.class));
-		assertEquals(List.of("noun (common) (futsuumeishi)"), jdbc.queryForList("""
+		assertEquals(List.of("n"), jdbc.queryForList("""
 				SELECT p.pos FROM sense_pos p JOIN sense s ON s.id = p.sense_id
-				WHERE s.ent_seq = 1000001""", String.class), "DTD entity expanded to its description");
+				WHERE s.ent_seq = 1000001""", String.class), "DTD entity kept as its JMdict code");
 		assertEquals(List.of("that", "those"), glosses(1000002));
 
 		VocabDocument doc = elasticsearchOperations.get("1000001", VocabDocument.class);
@@ -117,10 +117,10 @@ class JmdictModuleIT extends IntegrationTest {
 		assertEquals(List.of("to eat:0", "to live on:1", "a meal (archaic):2"), jdbc.queryForList("""
 				SELECT g.gloss || ':' || g.gloss_order FROM sense_gloss g JOIN sense s ON s.id = g.sense_id
 				WHERE s.ent_seq = 1000003 ORDER BY g.gloss_order""", String.class));
-		assertEquals(List.of("Ichidan verb", "transitive verb"), jdbc.queryForList("""
+		assertEquals(List.of("v1", "vt"), jdbc.queryForList("""
 				SELECT p.pos FROM sense_pos p JOIN sense s ON s.id = p.sense_id
 				WHERE s.ent_seq = 1000003 ORDER BY p.pos_order""", String.class));
-		assertEquals(List.of("word usually written using kana alone", "colloquial"), jdbc.queryForList("""
+		assertEquals(List.of("uk", "col"), jdbc.queryForList("""
 				SELECT m.misc FROM sense_misc m JOIN sense s ON s.id = m.sense_id
 				WHERE s.ent_seq = 1000003 ORDER BY m.misc_order""", String.class));
 		assertEquals(List.of("to eat", "to live on", "a meal (archaic)"),
