@@ -18,13 +18,18 @@ class JmdictParserTest {
 
 	private static final String FIXTURE = """
 			<?xml version="1.0" encoding="UTF-8"?>
+			<!DOCTYPE JMdict [
+			<!ENTITY n "noun (common) (futsuumeishi)">
+			<!ENTITY sl "slang">
+			]>
 			<JMdict>
 			<entry>
 			<ent_seq>1000001</ent_seq>
 			<k_ele><keb>日本語</keb><ke_pri>news1</ke_pri></k_ele>
 			<r_ele><reb>にほんご</reb></r_ele>
 			<sense>
-			<pos>noun</pos>
+			<pos>&n;</pos>
+			<misc>&sl;</misc>
 			<gloss>Japanese (language)</gloss>
 			</sense>
 			</entry>
@@ -57,7 +62,8 @@ class JmdictParserTest {
 		assertEquals("にほんご", first.getReadings().stream()
 				.filter(r -> !r.isKanji()).findFirst().orElseThrow().getText());
 		assertEquals(List.of("Japanese (language)"), first.getSenses().get(0).getGlosses());
-		assertEquals(List.of("noun"), first.getSenses().get(0).getPartsOfSpeech());
+		assertEquals(List.of("n"), first.getSenses().get(0).getPartsOfSpeech(), "entity name, not its text");
+		assertEquals(List.of("sl"), first.getSenses().get(0).getMiscTags());
 
 		VocabEntry second = entries.get(1);
 		assertEquals(1000002L, second.getEntSeq());

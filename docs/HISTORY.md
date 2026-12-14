@@ -370,3 +370,17 @@ stood in PLAN.md:
   dropped; and `exampleFor`, the headwords of tokens marked `~`. `indexWords` stays as it is; no
   Postgres change. `TatoebaParserTest` covers `其の[01]{その}`, `猫(ねこ)[01]`, `食べる{食べない}`
   and a `~` token. Re-run the `tatoeba` feed. The service keeps its own copy of the mapping.
+
+## 2026-12-14 — X10 done (verified with Docker)
+
+X10 is built on branch `x10-tag-codes`: `JmdictParser` keeps the JMdict entity names for `<pos>`
+and `<misc>` (`n`, `v1`, `sl`) instead of the expanded text; no migration. `JmdictModuleIT`
+passes (9/9, whole suite 36/36). A full load into the service's stack (its snapshot `full-x10`)
+holds codes in `sense_pos` and `sense_misc`, and the service's seed files were regenerated from
+it, so its R14.6 is ✅. The ES `vocab` document still has no POS or misc; that is X13. Its text,
+as it stood in PLAN.md:
+
+- [ ] **X10** — Store POS/misc as JMdict codes (`n`, `v1`, `sl`) instead of the expanded
+  text. Built `🔵` on branch `x10-tag-codes` (2026-12-14): `JmdictParser` keeps entity names;
+  `JmdictParserTest` passes, `JmdictModuleIT` asserts codes but has not run (no Docker). Still
+  to do: run the ITs, re-import `jmdict`, then move this to HISTORY.md. No schema change.

@@ -31,6 +31,8 @@ public class JmdictParser {
 	public void parse(Path xmlFile, Consumer<VocabEntry> entryConsumer) throws IOException {
 		// JMdict inlines its DTD and uses entity refs (e.g. &n;) for pos/misc.
 		XMLInputFactory factory = XmlStreams.newInputFactory();
+		// Keep &n; and friends as entity-reference events so pos/misc store the JMdict code (X10).
+		factory.setProperty(XMLInputFactory.IS_REPLACING_ENTITY_REFERENCES, Boolean.FALSE);
 
 		try (InputStream in = Files.newInputStream(xmlFile)) {
 			XMLStreamReader reader = factory.createXMLStreamReader(in);
@@ -52,6 +54,22 @@ public class JmdictParser {
 				entryConsumer.accept(readEntry(reader));
 			}
 		}
+	}
+
+	/** Reads a {@code <pos>}/{@code <misc>} element, returning the entity name ({@code n}) not its text. */
+	private static String readCode(XMLStreamReader reader) throws XMLStreamException {
+		StringBuilder code = new StringBuilder();
+		while (reader.hasNext()) {
+			int event = reader.next();
+			if (event == XMLStreamConstants.ENTITY_REFERENCE) {
+				code.append(reader.getLocalName());
+			} else if (event == XMLStreamConstants.CHARACTERS) {
+				code.append(reader.getText());
+			} else if (event == XMLStreamConstants.END_ELEMENT) {
+				break;
+			}
+		}
+		return code.toString().trim();
 	}
 
 	private VocabEntry readEntry(XMLStreamReader reader) throws XMLStreamException {
@@ -77,12 +95,12 @@ public class JmdictParser {
 					case "sense" -> pendingSense = new Sense();
 					case "pos" -> {
 						if (pendingSense != null) {
-							pendingSense.getPartsOfSpeech().add(reader.getElementText());
+							pendingSense.getPartsOfSpeech().add(readCode(reader));
 						}
 					}
 					case "misc" -> {
 						if (pendingSense != null) {
-							pendingSense.getMiscTags().add(reader.getElementText());
+							pendingSense.getMiscTags().add(readCode(reader));
 						}
 					}
 					case "gloss" -> {

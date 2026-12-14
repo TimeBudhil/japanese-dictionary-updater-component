@@ -4,7 +4,7 @@ How the updater works and the rules it follows: only what the code can't tell yo
 Tasks and decisions: [`PLAN.md`](./PLAN.md). Profiles and properties:
 [`configuration.md`](./configuration.md). Running it: [`README.md`](../README.md).
 
-_Last updated: 2026-11-23_
+_Last updated: 2026-12-14_
 
 ## What it is
 
@@ -58,8 +58,8 @@ resolve. If the key comes back, the row is un-retired and re-indexed.
 ## Data caveats
 
 - Gloss, POS and misc lists keep JMdict order through `*_order` columns (U3).
-- POS and misc are stored as the expanded DTD text (`noun (common) (futsuumeishi)`), on purpose
-  (`JmdictModuleIT`). Codes are an open question (X10). `<field>` and `<dial>` aren't stored (X3).
+- POS and misc are stored as JMdict entity codes (`n`, `v1`, `sl`), not the expanded DTD text:
+  the parser reads entity references unexpanded (X10). `<field>` and `<dial>` aren't stored (X3).
 - `example_sentence` is keyed by the Japanese Tatoeba sentence id.
 - Free text and lists are `text` / `text[]` with no length limit
   (`UpdaterComponentApplicationIT.freeTextColumnsAreNotLengthLimited`).

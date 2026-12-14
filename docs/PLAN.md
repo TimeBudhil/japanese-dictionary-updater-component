@@ -6,7 +6,7 @@ Every other task is a row in the app-wide
 rows R12–R15, S8–S12, S25–S28), whose status tags track progress (U17). How things work: [`CONTEXT.md`](./CONTEXT.md).
 Done work and old decisions: [`HISTORY.md`](./HISTORY.md) (not read by default).
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-14_
 
 ## Next session
 
@@ -26,9 +26,8 @@ repo's REQUIREMENTS.md marks each blocked row "blocked by X<n>" (R14 lists them)
   match. Needs an ES image with the plugins.
 - [ ] **X3** — Parse and store JMdict `<field>` (subject) and `<dial>` (dialect) tags on `Sense`,
   like misc, with order columns. Re-import.
-- [ ] **X10** — Decide: store POS/misc as JMdict codes (`n`, `v1`, `sl`) instead of the expanded
-  text. `JmdictModuleIT` asserts the expansion on purpose, so this is a design change in both
-  repos. Needs a re-import.
+- [ ] **X13** — Index each vocab sense's POS and misc codes on the `vocab` ES document, for
+  the service's `tags=` filter (its R14.9, R7.5). Re-import. Built in the service's phase 03 task 05.
 - [ ] **X6** — A word-level JLPT source, once the service decides which list (its O3).
 
 ## Decisions in force
