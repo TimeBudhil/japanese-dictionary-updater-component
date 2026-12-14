@@ -26,7 +26,7 @@ repo's REQUIREMENTS.md marks each blocked row "blocked by X<n>" (R14 lists them)
   match. Needs an ES image with the plugins.
 - [ ] **X3** — Parse and store JMdict `<field>` (subject) and `<dial>` (dialect) tags on `Sense`,
   like misc, with order columns. Re-import.
-- [ ] **X13** — Index each vocab sense's POS and misc codes on the `vocab` ES document, for
+- [x] **X13** — Index each vocab sense's POS and misc codes on the `vocab` ES document, for
   the service's `tags=` filter (its R14.9, R7.5). Re-import. Built in the service's phase 03 task 05.
 - [ ] **X6** — A word-level JLPT source, once the service decides which list (its O3).
 

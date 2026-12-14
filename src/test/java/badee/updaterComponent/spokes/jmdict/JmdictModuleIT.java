@@ -125,6 +125,9 @@ class JmdictModuleIT extends IntegrationTest {
 				WHERE s.ent_seq = 1000003 ORDER BY m.misc_order""", String.class));
 		assertEquals(List.of("to eat", "to live on", "a meal (archaic)"),
 				elasticsearchOperations.get("1000003", VocabDocument.class).getGlosses());
+		VocabDocument doc = elasticsearchOperations.get("1000003", VocabDocument.class);
+		assertEquals(List.of("v1", "vt"), doc.getPos(), "codes on the document, not expanded text");
+		assertEquals(List.of("uk", "col"), doc.getMisc());
 	}
 
 	@Test
