@@ -26,10 +26,8 @@ repo's REQUIREMENTS.md marks each blocked row "blocked by X<n>" (R14 lists them)
   match. Needs an ES image with the plugins.
 - [ ] **X3** — Parse and store JMdict `<field>` (subject) and `<dial>` (dialect) tags on `Sense`,
   like misc, with order columns. Re-import.
-- [ ] **X10** — Store POS/misc as JMdict codes (`n`, `v1`, `sl`) instead of the expanded
-  text. Built `🔵` on branch `x10-tag-codes` (2026-12-14): `JmdictParser` keeps entity names;
-  `JmdictParserTest` passes, `JmdictModuleIT` asserts codes but has not run (no Docker). Still
-  to do: run the ITs, re-import `jmdict`, then move this to HISTORY.md. No schema change.
+- [ ] **X13** — Index each vocab sense's POS and misc codes on the `vocab` ES document, for
+  the service's `tags=` filter (its R14.9, R7.5). Re-import. Built in the service's phase 03 task 05.
 - [ ] **X6** — A word-level JLPT source, once the service decides which list (its O3).
 
 ## Decisions in force
