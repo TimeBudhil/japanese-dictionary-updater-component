@@ -132,6 +132,10 @@ public class JmdictModule implements DataSourceModule {
 				.filter(r -> !r.isKanji()).map(Reading::getText).toList());
 		doc.setGlosses(entry.getSenses().stream()
 				.flatMap(s -> s.getGlosses().stream()).toList());
+		doc.setPos(entry.getSenses().stream()
+				.flatMap(s -> s.getPartsOfSpeech().stream()).distinct().toList());
+		doc.setMisc(entry.getSenses().stream()
+				.flatMap(s -> s.getMiscTags().stream()).distinct().toList());
 		return doc;
 	}
 }

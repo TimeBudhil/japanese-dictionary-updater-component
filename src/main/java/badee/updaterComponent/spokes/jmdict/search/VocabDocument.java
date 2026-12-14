@@ -28,6 +28,14 @@ public class VocabDocument {
 	@Field(type = FieldType.Boolean)
 	private boolean common;
 
+	/** JMdict part-of-speech codes (such as {@code v1}) of all senses, distinct, for the service's tags filter. */
+	@Field(type = FieldType.Keyword)
+	private List<String> pos;
+
+	/** JMdict misc codes (such as {@code sl}) of all senses, distinct. */
+	@Field(type = FieldType.Keyword)
+	private List<String> misc;
+
 	public VocabDocument() {
 	}
 
@@ -69,5 +77,21 @@ public class VocabDocument {
 
 	public void setCommon(boolean common) {
 		this.common = common;
+	}
+
+	public List<String> getPos() {
+		return pos;
+	}
+
+	public void setPos(List<String> pos) {
+		this.pos = pos;
+	}
+
+	public List<String> getMisc() {
+		return misc;
+	}
+
+	public void setMisc(List<String> misc) {
+		this.misc = misc;
 	}
 }
