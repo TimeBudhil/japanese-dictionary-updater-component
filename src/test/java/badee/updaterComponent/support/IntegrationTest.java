@@ -44,6 +44,7 @@ import org.testcontainers.utility.DockerImageName;
 		"updater.jmdict.retire-guard=0.5",
 		"updater.jmnedict.retire-guard=0.5",
 		"updater.tatoeba.retire-guard=0.5",
+		"updater.furigana.retire-guard=0.5",
 		"updater.kanji.kanjidic2.retire-guard=0.5",
 		"updater.kanji.radkfile.retire-guard=0.5",
 		"updater.kanji.kanjivg.retire-guard=0.5"})

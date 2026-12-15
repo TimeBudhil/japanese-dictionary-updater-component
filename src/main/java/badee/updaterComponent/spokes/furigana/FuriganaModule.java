@@ -2,6 +2,7 @@ package badee.updaterComponent.spokes.furigana;
 
 import badee.updaterComponent.hub.DataSourceModule;
 import badee.updaterComponent.hub.Hashing;
+import badee.updaterComponent.hub.RetirementGuard;
 import badee.updaterComponent.hub.SourceVersionService;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -13,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.slf4j.Logger;
@@ -24,7 +26,8 @@ import org.springframework.stereotype.Component;
  * JmdictFurigana spoke (CC BY-SA, D106): downloads the pinned release's
  * {@code JmdictFurigana.txt}, and if it changed, stores each entry whose writing + reading
  * matches a vocab entry as ordered segment rows (D156). Entries with no match are logged
- * and skipped. Postgres only; run it after {@code jmdict}.
+ * and skipped. Pairs the new file no longer has are deleted
+ * (behind the retire guard, R27.8). Postgres only; a full run does {@code jmdict} first.
  *
  * <p>The release is pinned by {@code updater.furigana.url} in {@code application.properties},
  * like the OpenJLPT pin (D111): a new release is a deliberate edit, never "latest".
@@ -40,12 +43,14 @@ public class FuriganaModule implements DataSourceModule {
 	private final String url;
 	private final FuriganaStore store;
 	private final SourceVersionService sourceVersionService;
+	private final RetirementGuard retirementGuard;
 	private final HttpClient httpClient = HttpClient.newBuilder()
 			.followRedirects(HttpClient.Redirect.NORMAL).build();
 
 	public FuriganaModule(@Value("${updater.furigana.url}") String url, FuriganaStore store,
-			SourceVersionService sourceVersionService) {
+			SourceVersionService sourceVersionService, RetirementGuard retirementGuard) {
 		this.url = url;
+		this.retirementGuard = retirementGuard;
 		this.store = store;
 		this.sourceVersionService = sourceVersionService;
 	}
@@ -66,6 +71,7 @@ public class FuriganaModule implements DataSourceModule {
 			}
 			Counts counts = new Counts();
 			List<FuriganaEntry> batch = new ArrayList<>(BATCH_SIZE);
+			Set<String> seen = new HashSet<>();
 			try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 				String line;
 				boolean first = true;
@@ -82,6 +88,7 @@ public class FuriganaModule implements DataSourceModule {
 						counts.skip("unparseable: " + line);
 						continue;
 					}
+					seen.add(FuriganaStore.key(entry.writing(), entry.reading()));
 					batch.add(entry);
 					if (batch.size() >= BATCH_SIZE) {
 						flush(batch, counts);
@@ -89,9 +96,12 @@ public class FuriganaModule implements DataSourceModule {
 				}
 			}
 			flush(batch, counts);
+			// Only reached when the whole file parsed and stored. The rows are derived data keyed by
+			// (writing, reading), so a pair the file dropped is deleted (R27.8), behind the retire guard.
+			int retired = retirementGuard.retireMissing(FEED_ID, store.allKeys(), seen, store::delete);
 			sourceVersionService.markUpdated(FEED_ID, hash);
 			log.info("JmdictFurigana update complete: {} entries stored, {} skipped (no vocab match or unparseable); "
-					+ "first skipped: {}", counts.stored, counts.skipped, counts.examples);
+					+ "first skipped: {}; {} retired", counts.stored, counts.skipped, counts.examples, retired);
 		} catch (IOException | InterruptedException e) {
 			if (e instanceof InterruptedException) {
 				Thread.currentThread().interrupt();

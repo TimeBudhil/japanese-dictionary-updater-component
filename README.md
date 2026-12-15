@@ -55,8 +55,11 @@ Profiles and properties: `src/main/resources/application*.properties`; env vars 
 | Admin API | `localhost:8081` (compose) or `localhost:8080` (`local`) | `Authorization: Bearer dev-token` |
 
 **Admin API**
-- `GET /admin/updates` lists the spoke ids: `jlpt`, `jmdict`, `jmnedict`, `kanji`, `tatoeba`.
-- `POST /admin/updates` runs every spoke in the background (202).
+- `GET /admin/updates` lists the spoke ids: `furigana`, `jlpt`, `jmdict`, `jmnedict`, `kanji`, `tatoeba`.
+- `POST /admin/updates` runs every spoke in the background (202), `jmdict` first: `furigana` and `jlpt` match
+  against its entries, so they would find nothing before it. If you ran either alone on an empty database,
+  their stored hash makes a plain rerun a no-op: run `jmdict`, delete their `source_version` rows
+  (`DELETE FROM source_version WHERE feed_id IN ('furigana','jlpt')`), then run them again.
 - `POST /admin/updates/{id}` runs one spoke (404 if the id is unknown).
 
 ```bash

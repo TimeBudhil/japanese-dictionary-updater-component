@@ -72,6 +72,24 @@ class FuriganaModuleIT extends IntegrationTest {
 		assertFalse(sourceVersion("furigana").getContentHash().isBlank());
 	}
 
+	/** R27.8: a pair the new file no longer has is deleted, with its segments; the others stay. */
+	@Test
+	void pairDroppedUpstreamIsRetiredWhenTheFileChanges() throws IOException {
+		run("furigana");
+		assertEquals(4, jdbc.queryForObject("SELECT count(*) FROM furigana", Integer.class));
+
+		String without = new String(getClass().getResourceAsStream("/furigana/JmdictFurigana-sample.txt")
+				.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines()
+				.filter(l -> !l.startsWith("今日|きょう")).collect(java.util.stream.Collectors.joining("\n"));
+		fixtures.publish("/JmdictFurigana.txt", without);
+		run("furigana");
+
+		assertTrue(segments("今日", "きょう").isEmpty(), "dropped upstream, so retired");
+		assertEquals(3, jdbc.queryForObject("SELECT count(*) FROM furigana", Integer.class));
+		assertEquals(7, jdbc.queryForObject("SELECT count(*) FROM furigana_segment", Integer.class));
+		assertEquals(List.of(seg("食", "た"), seg("べる", null)), segments("食べる", "たべる"));
+	}
+
 	private void vocab(long entSeq, String writing, String reading) {
 		jdbc.update("INSERT INTO vocab_entry (ent_seq, common) VALUES (?, true)", entSeq);
 		jdbc.update("INSERT INTO reading (kanji, text, ent_seq) VALUES (true, ?, ?)", writing, entSeq);

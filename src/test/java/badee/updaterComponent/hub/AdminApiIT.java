@@ -63,4 +63,12 @@ class AdminApiIT extends IntegrationTest {
 						.with(jwt().authorities(new SimpleGrantedAuthority("GROUP_learners"))))
 				.andExpect(status().isForbidden());
 	}
+
+	/** R14.4: jmdict runs first, so furigana and jlpt find its entries on an empty database. */
+	@Test
+	void jmdictIsTheFirstModuleInAFullRun() throws Exception {
+		mockMvc.perform(get("/admin/updates").header("Authorization", "Bearer dev-token"))
+				.andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$[0]")
+						.value("jmdict"));
+	}
 }

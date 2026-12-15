@@ -50,6 +50,19 @@ class FuriganaStore {
 				VALUES (?, ?, ?, ?, ?)""", segments);
 	}
 
+	/** The keys of every stored pair. */
+	List<String> allKeys() {
+		return jdbc.query("SELECT writing, reading FROM furigana",
+				(rs, n) -> key(rs.getString("writing"), rs.getString("reading")));
+	}
+
+	/** Deletes the pairs by key; their segments go with them (cascade). */
+	@Transactional
+	void delete(List<String> keys) {
+		List<Object[]> pairs = keys.stream().map(k -> k.split("\\|", 2)).map(p -> new Object[] {p[0], p[1]}).toList();
+		jdbc.batchUpdate("DELETE FROM furigana WHERE writing = ? AND reading = ?", pairs);
+	}
+
 	static String key(String writing, String reading) {
 		return writing + "|" + reading;
 	}

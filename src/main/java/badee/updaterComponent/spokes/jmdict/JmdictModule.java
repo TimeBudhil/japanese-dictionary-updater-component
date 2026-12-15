@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
@@ -32,6 +34,8 @@ import org.springframework.stereotype.Component;
  * (StAX parsing), {@code domain} (JPA entities + repository), {@code search}
  * (Elasticsearch document + write-only index writer).
  */
+// First in a full run: furigana and jlpt match against its entries, so they find nothing before it (R14.4).
+@Order(Ordered.HIGHEST_PRECEDENCE)
 @Component
 public class JmdictModule implements DataSourceModule {
 
