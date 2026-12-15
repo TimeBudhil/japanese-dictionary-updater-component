@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * A single sense of a {@link VocabEntry} (the {@code <sense>} element): a set of
- * English glosses plus part-of-speech and misc tags.
+ * English glosses plus part-of-speech, misc, field (subject) and dial (dialect) tags.
  *
  * <p>Each list keeps the JMdict document order (most important gloss first) in a
  * 0-based order column ({@code gloss_order}, {@code pos_order}, {@code misc_order},
@@ -53,6 +53,18 @@ public class Sense {
 	@Column(name = "misc")
 	private List<String> miscTags = new ArrayList<>();
 
+	@ElementCollection
+	@CollectionTable(name = "sense_field", joinColumns = @JoinColumn(name = "sense_id"))
+	@OrderColumn(name = "field_order")
+	@Column(name = "field", columnDefinition = "text")
+	private List<String> fieldTags = new ArrayList<>();
+
+	@ElementCollection
+	@CollectionTable(name = "sense_dial", joinColumns = @JoinColumn(name = "sense_id"))
+	@OrderColumn(name = "dial_order")
+	@Column(name = "dial", columnDefinition = "text")
+	private List<String> dialTags = new ArrayList<>();
+
 	public Sense() {
 	}
 
@@ -78,5 +90,13 @@ public class Sense {
 
 	public List<String> getMiscTags() {
 		return miscTags;
+	}
+
+	public List<String> getFieldTags() {
+		return fieldTags;
+	}
+
+	public List<String> getDialTags() {
+		return dialTags;
 	}
 }
