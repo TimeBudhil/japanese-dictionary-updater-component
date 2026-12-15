@@ -1,0 +1,35 @@
+{
+  "index": {
+    "max_ngram_diff": 20
+  },
+  "analysis": {
+    "tokenizer": {
+      "edge_prefix_tokenizer": {
+        "type": "edge_ngram",
+        "min_gram": 1,
+        "max_gram": 20,
+        "token_chars": ["letter", "digit"]
+      }
+    },
+    "analyzer": {
+      "ja_tokenized": {
+        "type": "custom",
+        "char_filter": ["icu_normalizer", "kuromoji_iteration_mark"],
+        "tokenizer": "kuromoji_tokenizer",
+        "filter": ["kuromoji_baseform", "kuromoji_part_of_speech", "cjk_width", "lowercase"]
+      },
+      "prefix_index": {
+        "type": "custom",
+        "char_filter": ["icu_normalizer"],
+        "tokenizer": "edge_prefix_tokenizer",
+        "filter": ["lowercase"]
+      },
+      "prefix_search": {
+        "type": "custom",
+        "char_filter": ["icu_normalizer"],
+        "tokenizer": "standard",
+        "filter": ["lowercase"]
+      }
+    }
+  }
+}

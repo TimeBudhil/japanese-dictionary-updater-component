@@ -5,21 +5,31 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.annotations.InnerField;
+import org.springframework.data.elasticsearch.annotations.MultiField;
+import org.springframework.data.elasticsearch.annotations.Setting;
 
 /**
  * Write-only Elasticsearch mirror of an example sentence, for the separate
  * search application to query. This app never reads from it.
  */
 @Document(indexName = "example-sentence")
+@Setting(settingPath = "elasticsearch/analysis.json")
 public class ExampleSentenceDocument {
 
 	@Id
 	private String id;
 
-	@Field(type = FieldType.Text)
+	@MultiField(mainField = @Field(type = FieldType.Text), otherFields = {
+			@InnerField(suffix = "keyword", type = FieldType.Keyword, ignoreAbove = 512),
+			@InnerField(suffix = "tokenized", type = FieldType.Text, analyzer = "ja_tokenized"),
+			@InnerField(suffix = "prefix", type = FieldType.Text, analyzer = "prefix_index", searchAnalyzer = "prefix_search")})
 	private String japanese;
 
-	@Field(type = FieldType.Text)
+	@MultiField(mainField = @Field(type = FieldType.Text), otherFields = {
+			@InnerField(suffix = "keyword", type = FieldType.Keyword, ignoreAbove = 512),
+			@InnerField(suffix = "tokenized", type = FieldType.Text, analyzer = "english"),
+			@InnerField(suffix = "prefix", type = FieldType.Text, analyzer = "prefix_index", searchAnalyzer = "prefix_search")})
 	private String english;
 
 	@Field(type = FieldType.Keyword)
