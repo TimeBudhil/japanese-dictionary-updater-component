@@ -33,7 +33,9 @@ public class VocabDocument {
 	private List<String> readings;
 
 	@MultiField(mainField = @Field(type = FieldType.Text), otherFields = {
-			@InnerField(suffix = "keyword", type = FieldType.Keyword, ignoreAbove = 256)})
+			@InnerField(suffix = "keyword", type = FieldType.Keyword, ignoreAbove = 256),
+			// The gloss without a leading "to " or a trailing parenthetical, lowercased: the exact-gloss tier (R1.4).
+			@InnerField(suffix = "exact", type = FieldType.Keyword, normalizer = "gloss_exact")})
 	private List<String> glosses;
 
 	@Field(type = FieldType.Boolean)

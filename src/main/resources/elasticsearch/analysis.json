@@ -17,6 +17,25 @@
         "token_chars": ["letter", "digit"]
       }
     },
+    "char_filter": {
+      "gloss_strip_parenthetical": {
+        "type": "pattern_replace",
+        "pattern": "\\s*\\([^)]*\\)\\s*$",
+        "replacement": ""
+      },
+      "gloss_strip_leading_to": {
+        "type": "pattern_replace",
+        "pattern": "^\\s*to\\s+",
+        "replacement": ""
+      }
+    },
+    "normalizer": {
+      "gloss_exact": {
+        "type": "custom",
+        "char_filter": ["gloss_strip_parenthetical", "gloss_strip_leading_to"],
+        "filter": ["lowercase"]
+      }
+    },
     "analyzer": {
       "ja_tokenized": {
         "type": "custom",

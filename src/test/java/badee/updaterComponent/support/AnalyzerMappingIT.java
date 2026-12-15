@@ -36,6 +36,10 @@ class AnalyzerMappingIT extends IntegrationTest {
 			<entry><ent_seq>1000003</ent_seq>
 			<r_ele><reb>ねこじた</reb></r_ele>
 			<sense><pos>&n;</pos><gloss>cat tongue</gloss></sense></entry>
+			<entry><ent_seq>1000004</ent_seq>
+			<k_ele><keb>食べる</keb></k_ele>
+			<r_ele><reb>たべる</reb></r_ele>
+			<sense><pos>&v1;</pos><gloss>to eat (as food)</gloss></sense></entry>
 			</JMdict>
 			""";
 
@@ -85,6 +89,12 @@ class AnalyzerMappingIT extends IntegrationTest {
 		assertEquals(1, count("{\"match\":{\"readings.prefix\":\"にほ\"}}", VocabDocument.class));
 		// exact gloss: matches "cat" only, not "cat tongue"
 		assertEquals(1, count("{\"term\":{\"glosses.keyword\":\"cat\"}}", VocabDocument.class));
+		// normalized gloss: no leading "to ", no trailing parenthetical, lowercase (R1.4)
+		assertEquals("keyword", sub(field(mapping, "glosses"), "exact").get("type"));
+		assertEquals(1, count("{\"term\":{\"glosses.exact\":\"eat\"}}", VocabDocument.class));
+		assertEquals(1, count("{\"term\":{\"glosses.exact\":\"to Eat (anything)\"}}", VocabDocument.class));
+		assertEquals(1, count("{\"term\":{\"glosses.exact\":\"Japanese\"}}", VocabDocument.class));
+		assertEquals(1, count("{\"term\":{\"glosses.exact\":\"cat\"}}", VocabDocument.class));
 	}
 
 	@Test
