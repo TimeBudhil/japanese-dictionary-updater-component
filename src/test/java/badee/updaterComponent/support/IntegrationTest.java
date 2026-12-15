@@ -18,11 +18,14 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.elasticsearch.ElasticsearchContainer;
+import java.nio.file.Path;
+import org.testcontainers.images.builder.ImageFromDockerfile;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.testcontainers.utility.DockerImageName;
 
 /**
  * Base for integration tests: boots the full application against real Postgres
- * and Elasticsearch containers (the images of {@code docker-compose.yml}; ES is 9.4.5 here, the client version, and 9.4.8 there) and
+ * and Elasticsearch containers (Postgres as in {@code docker-compose.yml}; ES is built from {@code ../docker/elasticsearch/Dockerfile}, the same image as the compose stack, D158) and
  * points every spoke's upstream URL at an in-process {@link FixtureServer}.
  *
  * <p>The containers and fixture server are started once per JVM and shared by
@@ -50,9 +53,14 @@ public abstract class IntegrationTest {
 	@ServiceConnection
 	static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16");
 
+	/** The monorepo's custom ES image (kuromoji + ICU), built from the same Dockerfile as the compose stack (D158). */
+	private static final DockerImageName ELASTICSEARCH_IMAGE = DockerImageName
+			.parse(new ImageFromDockerfile("japanese-dictionary-elasticsearch", false)
+					.withDockerfile(Path.of("..", "docker", "elasticsearch", "Dockerfile")).get())
+			.asCompatibleSubstituteFor("docker.elastic.co/elasticsearch/elasticsearch");
+
 	@ServiceConnection
-	static final ElasticsearchContainer elasticsearch = new ElasticsearchContainer(
-			"docker.elastic.co/elasticsearch/elasticsearch:9.4.5")
+	static final ElasticsearchContainer elasticsearch = new ElasticsearchContainer(ELASTICSEARCH_IMAGE)
 			.withEnv("xpack.security.enabled", "false")
 			.withEnv("ES_JAVA_OPTS", "-Xms512m -Xmx512m");
 
