@@ -6,29 +6,32 @@ of the dictionary data. The read-only API that serves it lives in `../japanese-d
 
 ## The docs
 
+The docs for this repo and the dictionary service are one set in `../japanese-dictionary/docs/`
+(merged 2026-12-15), which must sit next to this repo.
+
 | File | Holds |
 |---|---|
-| [`docs/PLAN.md`](docs/PLAN.md) | **Start here.** Next session, `X<n>` specs for the dictionary service, decisions in force |
-| [`../japanese-dictionary-services/docs/REQUIREMENTS.md`](../japanese-dictionary-services/docs/REQUIREMENTS.md) | What the **whole app** must do; its rows and status tags are the task list (U17). Updater rows name the spoke or `hub`. Read one section at a time |
-| [`docs/CONTEXT.md`](docs/CONTEXT.md) | How it works: hub and spokes, runs, retirement, data caveats, glossary |
-| [`docs/configuration.md`](docs/configuration.md) | Profiles, properties, env vars, logins |
-| [`docs/HISTORY.md`](docs/HISTORY.md) | Archive of done work, old decisions and the former ADRs. Read only when digging |
+| [`JUMPPOINT.md`](../japanese-dictionary/docs/JUMPPOINT.md) | **Start here.** Read rules, doc index, the next phase and what blocks it |
+| [`REQUIREMENTS.md`](../japanese-dictionary/docs/REQUIREMENTS.md) | What the **whole app** must do, with status tags; decisions (`D<n>`) and open questions (`O<n>`). This repo's rows are R27–R29 (and R12–R15), its decisions D127–D138. Grep the id |
+| [`PLAN.md`](../japanese-dictionary/docs/PLAN.md) | Ordered phases of R-ids; this repo's is phase 15 |
+| [`GLOSSARY.md`](../japanese-dictionary/docs/GLOSSARY.md) | The project's terms (feed, spoke, retired entry, …) |
+| [`HISTORY.md`](../japanese-dictionary/docs/HISTORY.md) | Append-only archive, including this repo's old CONTEXT and configuration docs and the old-to-new id map (grep `merge-docs merged`). Grep by id |
 | [`CLAUDE.md`](CLAUDE.md) | Rules, including "Keeping the docs current": which doc each kind of change updates |
-| `../japanese-dictionary-services/docs/PLAN.md` and `docs/phases/` | Ordered phases of R-ids, each with its phase doc and tasks |
 
-Ids: `U<n>` a decision of this repo, `X<n>` a task shared with the dictionary service. The
-dictionary service's own decisions are `D<n>`, in its `docs/REQUIREMENTS.md`. Requirement ids (`R`, `S`,
-`N`, and out-of-scope `X101` up) are in REQUIREMENTS.md.
+Ids: `R<n>` in scope, `S<n>` stretch, `N<n>` non-functional, `X<n>` out of scope, `D<n>`
+decision, `O<n>` open question, all in REQUIREMENTS.md. This repo's old `U<n>` and `X<n>` ids
+were renumbered in the merge; HISTORY has the map.
 
 ## Coming back after a while
 
-1. Read **"Next session"** at the top of [`docs/PLAN.md`](docs/PLAN.md).
+1. Read [`JUMPPOINT.md`](../japanese-dictionary/docs/JUMPPOINT.md). It says where things stand and
+   what to do first.
 2. `git status` and `git pull` here and in `../japanese-dictionary-services`. Cross-repo work is
-   tracked under shared `X<n>` ids.
-3. Find the requirement you are working on in the services repo's
-   [`docs/REQUIREMENTS.md`](../japanese-dictionary-services/docs/REQUIREMENTS.md)
-   (updater rows: R12–R15): its spoke, status and acceptance criterion.
-4. Start the stack (next section). For how things work, read [`docs/CONTEXT.md`](docs/CONTEXT.md).
+   tracked as requirement rows in the shared REQUIREMENTS.md.
+3. Find the requirement you are working on in
+   [`REQUIREMENTS.md`](../japanese-dictionary/docs/REQUIREMENTS.md)
+   (updater rows: R12–R15, R27–R29): its spoke, status and acceptance criterion.
+4. Start the stack (next section). For how things work, read the R27–R29 rows and D127–D138.
 
 ## Run it
 
@@ -41,7 +44,9 @@ docker compose up postgres elasticsearch db-init   # databases only
 ```
 
 A profile is required (`local`, `docker` or `prod`); without one, startup fails on purpose.
-Profiles, properties, env vars and logins: [`docs/configuration.md`](docs/configuration.md).
+Profiles and properties: `src/main/resources/application*.properties`; env vars and logins:
+`docker-compose.yml` and the table below. The old full reference is archived in
+[`HISTORY.md`](../japanese-dictionary/docs/HISTORY.md) (grep ``Archived:** `docs/configuration.md` ``).
 
 | What | Where | Login |
 |---|---|---|
