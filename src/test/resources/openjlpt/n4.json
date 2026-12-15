@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c3c3ac9f48",
+    "word": "あいさつする",
+    "reading": "あいさつする",
+    "romaji": "aisatsusuru",
+    "meanings": [
+      "to greet"
+    ],
+    "level": "N4",
+    "pos": [
+      "n",
+      "vs",
+      "vi"
+    ],
+    "jmdict_id": 1151120,
+    "examples": [
+      {
+        "ja": "私にあいさつするような人はいない。",
+        "furigana": "{私|わたし}にあいさつするような{人|ひと}はいない。",
+        "en": "There is no one to greet me.",
+        "tatoeba_id": 164846
+      }
+    ]
+  }
+]

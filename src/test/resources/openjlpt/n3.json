@@ -1,0 +1,27 @@
+[
+  {
+    "id": "d2ac37bee3",
+    "word": "挨拶",
+    "reading": "あいさつ",
+    "romaji": "aisatsu",
+    "meanings": [
+      "greeting",
+      "salutation"
+    ],
+    "level": "N3",
+    "pos": [
+      "n",
+      "vs",
+      "vi"
+    ],
+    "jmdict_id": 1151120,
+    "examples": [
+      {
+        "ja": "彼女はにっこり挨拶をした。",
+        "furigana": "{彼女|かのじょ}はにっこり{挨拶|あいさつ}をした。",
+        "en": "She greeted us with a smile.",
+        "tatoeba_id": 91815
+      }
+    ]
+  }
+]
