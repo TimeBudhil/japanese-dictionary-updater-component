@@ -42,6 +42,8 @@ class AnalyzerMappingIT extends IntegrationTest {
 	private static final String CORPUS = """
 			A: 彼は忙しい。\tHe is busy.#ID=1234_5678
 			B: 彼(かれ)[01] は 忙しい~
+			A: ねこがいる。\tThere is a cat.#ID=2234_9999
+			B: ねこ が いる
 			""";
 
 	@SuppressWarnings("unchecked")
@@ -75,6 +77,10 @@ class AnalyzerMappingIT extends IntegrationTest {
 
 		// tokenized: kuromoji-analyzed text
 		assertEquals(1, count("{\"match\":{\"kanji.tokenized\":\"日本語\"}}", VocabDocument.class));
+		// kana variants fold: the katakana query finds the hiragana reading, and the reverse (D14)
+		assertEquals(1, count("{\"match\":{\"readings.kana\":\"ニホンゴ\"}}", VocabDocument.class));
+		assertEquals(1, count("{\"match\":{\"readings.kana\":\"ねこじた\"}}", VocabDocument.class));
+		assertEquals(1, count("{\"match\":{\"readings.kana\":\"ネコジタ\"}}", VocabDocument.class));
 		// prefix: an edge-ngram of the reading
 		assertEquals(1, count("{\"match\":{\"readings.prefix\":\"にほ\"}}", VocabDocument.class));
 		// exact gloss: matches "cat" only, not "cat tongue"
@@ -105,6 +111,8 @@ class AnalyzerMappingIT extends IntegrationTest {
 			assertEquals("text", sub(f, "prefix").get("type"), name);
 		}
 		assertEquals(1, count("{\"match\":{\"japanese.tokenized\":\"忙しい\"}}", ExampleSentenceDocument.class));
+		// kana variants fold: katakana ネコ finds the hiragana sentence
+		assertEquals(1, count("{\"match\":{\"japanese.tokenized\":\"ネコ\"}}", ExampleSentenceDocument.class));
 		assertEquals(1, count("{\"match\":{\"english.prefix\":\"bu\"}}", ExampleSentenceDocument.class));
 		assertEquals(1, count("{\"term\":{\"english.keyword\":\"He is busy.\"}}", ExampleSentenceDocument.class));
 	}

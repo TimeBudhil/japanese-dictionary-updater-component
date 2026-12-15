@@ -27,7 +27,9 @@ public class VocabDocument {
 
 	@MultiField(mainField = @Field(type = FieldType.Keyword), otherFields = {
 			@InnerField(suffix = "tokenized", type = FieldType.Text, analyzer = "ja_tokenized"),
-			@InnerField(suffix = "prefix", type = FieldType.Text, analyzer = "prefix_index", searchAnalyzer = "prefix_search")})
+			@InnerField(suffix = "prefix", type = FieldType.Text, analyzer = "prefix_index", searchAnalyzer = "prefix_search"),
+			// Whole reading with katakana folded to hiragana: the exact kana-variant match (D14).
+			@InnerField(suffix = "kana", type = FieldType.Text, analyzer = "kana_keyword")})
 	private List<String> readings;
 
 	@MultiField(mainField = @Field(type = FieldType.Text), otherFields = {
