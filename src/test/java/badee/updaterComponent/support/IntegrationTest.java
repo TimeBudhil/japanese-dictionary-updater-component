@@ -70,6 +70,7 @@ public abstract class IntegrationTest {
 		registry.add("updater.tatoeba.url", () -> fixtures.url("/examples.utf.gz"));
 		registry.add("updater.kanjidic2.url", () -> fixtures.url("/kanjidic2.xml.gz"));
 		registry.add("updater.radkfile.url", () -> fixtures.url("/radkfile.gz"));
+		registry.add("updater.furigana.url", () -> fixtures.url("/JmdictFurigana.txt"));
 		registry.add("updater.kanjivg.releases-url", () -> fixtures.url("/KanjiVG/kanjivg/releases"));
 	}
 
@@ -90,7 +91,7 @@ public abstract class IntegrationTest {
 		fixtures.clear();
 		jdbc.execute("""
 				TRUNCATE source_version, vocab_entry, reading, sense, sense_gloss, sense_pos, sense_misc,
-				example_sentence, name_entry, kanji, radical, kanji_radical CASCADE""");
+				example_sentence, name_entry, kanji, radical, kanji_radical, furigana, furigana_segment CASCADE""");
 		for (Class<?> document : List.of(VocabDocument.class, ExampleSentenceDocument.class)) {
 			IndexOperations index = elasticsearchOperations.indexOps(document);
 			index.delete();

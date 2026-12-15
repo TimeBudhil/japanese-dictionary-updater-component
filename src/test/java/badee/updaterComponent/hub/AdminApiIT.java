@@ -45,7 +45,7 @@ class AdminApiIT extends IntegrationTest {
 	void devTokenListsEveryRegisteredSpoke() throws Exception {
 		mockMvc.perform(get("/admin/updates").header("Authorization", "Bearer dev-token"))
 				.andExpect(status().isOk())
-				.andExpect(content().json("[\"jmdict\", \"jmnedict\", \"kanji\", \"tatoeba\"]"));
+				.andExpect(content().json("[\"furigana\", \"jmdict\", \"jmnedict\", \"kanji\", \"tatoeba\"]"));
 	}
 
 	@Test

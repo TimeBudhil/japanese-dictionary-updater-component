@@ -78,6 +78,11 @@ public final class FixtureServer {
 		files.put(path, bytes.toByteArray());
 	}
 
+	/** Publishes {@code content} as served, ungzipped (JmdictFurigana.txt is a plain text release asset). */
+	public void publish(String path, byte[] content) {
+		files.put(path, content);
+	}
+
 	/** Answers {@code path} with a 302 to {@code location} (e.g. GitHub's releases/latest). */
 	public void publishRedirect(String path, String location) {
 		redirects.put(path, location);
