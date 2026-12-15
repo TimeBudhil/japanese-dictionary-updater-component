@@ -28,7 +28,7 @@ class FuriganaModuleIT extends IntegrationTest {
 		vocab(3, "日本語", "にほんご");
 		vocab(4, "お母さん", "おかあさん");
 		try (InputStream in = getClass().getResourceAsStream("/furigana/JmdictFurigana-sample.txt")) {
-			fixtures.publish("/JmdictFurigana.txt", in.readAllBytes());
+			fixtures.publish("/JmdictFurigana.txt", new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
 		}
 	}
 

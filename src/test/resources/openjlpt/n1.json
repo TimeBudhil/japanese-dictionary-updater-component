@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1cf257772e",
+    "word": "嗚呼",
+    "reading": "ああ",
+    "romaji": "aa",
+    "meanings": [
+      "Ah!",
+      "Oh!",
+      "Alas!"
+    ],
+    "level": "N1",
+    "pos": [
+      "int"
+    ],
+    "jmdict_id": 1565440,
+    "examples": [
+      {
+        "ja": "ああ、もしかして名前を呼ばれるのが恥ずかしいって？",
+        "furigana": "ああ、もしかして{名前|なまえ}を{呼|よ}ばれるのが{恥|は}ずかしいって？",
+        "en": "Ah, could it be you're embarrassed to be called by your first name?",
+        "tatoeba_id": 76927
+      }
+    ]
+  },
+  {
+    "id": "24113c7b64",
+    "word": "煌々と",
+    "reading": "こうこうと",
+    "romaji": "koukouto",
+    "meanings": [
+      "brilliantly",
+      "brightly"
+    ],
+    "level": "N1",
+    "examples": [
+      {
+        "ja": "月は煌々と輝いていた。",
+        "en": "The moon was shining brightly.",
+        "tatoeba_id": 3468683
+      }
+    ]
+  }
+]
