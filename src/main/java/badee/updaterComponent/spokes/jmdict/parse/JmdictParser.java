@@ -103,6 +103,16 @@ public class JmdictParser {
 							pendingSense.getMiscTags().add(readCode(reader));
 						}
 					}
+					case "field" -> {
+						if (pendingSense != null) {
+							pendingSense.getFieldTags().add(readCode(reader));
+						}
+					}
+					case "dial" -> {
+						if (pendingSense != null) {
+							pendingSense.getDialTags().add(readCode(reader));
+						}
+					}
 					case "gloss" -> {
 						if (pendingSense != null) {
 							pendingSense.getGlosses().add(reader.getElementText());
