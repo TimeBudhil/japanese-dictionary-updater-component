@@ -24,6 +24,10 @@ class JmdictModuleIT extends IntegrationTest {
 			<!ENTITY v1 "Ichidan verb">
 			<!ENTITY vt "transitive verb">
 			<!ENTITY col "colloquial">
+			<!ENTITY med "medicine, etc. terms">
+			<!ENTITY anat "anatomical term">
+			<!ENTITY ksb "Kansai-ben">
+			<!ENTITY hob "Hokkaido-ben">
 			]>
 			<JMdict>
 			""";
@@ -91,6 +95,39 @@ class JmdictModuleIT extends IntegrationTest {
 		SourceVersion version = sourceVersion("jmdict");
 		assertEquals(64, version.getContentHash().length());
 		assertTrue(version.getLastUpdatedAt() != null);
+	}
+
+	@Test
+	void storesFieldAndDialTagsOnASenseInJmdictOrderAfterAReimport() {
+		// Real JMdict entry shapes (kidney: field; kansai-ben: dial); deliberately not alphabetical.
+		String entry = """
+				<entry>
+				<ent_seq>1000004</ent_seq>
+				<r_ele><reb>じんぞう</reb></r_ele>
+				<sense>
+				<pos>&n;</pos>
+				<field>&med;</field>
+				<field>&anat;</field>
+				<dial>&ksb;</dial>
+				<dial>&hob;</dial>
+				<gloss>kidney</gloss>
+				</sense>
+				</entry>
+				""";
+		publish(entry);
+		run("jmdict");
+		publish(entry + "<!-- changed file -->");
+		run("jmdict");
+
+		assertEquals(List.of("med", "anat"), jdbc.queryForList("""
+				SELECT f.field FROM sense_field f JOIN sense s ON s.id = f.sense_id
+				WHERE s.ent_seq = 1000004 ORDER BY f.field_order""", String.class));
+		assertEquals(List.of("ksb", "hob"), jdbc.queryForList("""
+				SELECT d.dial FROM sense_dial d JOIN sense s ON s.id = d.sense_id
+				WHERE s.ent_seq = 1000004 ORDER BY d.dial_order""", String.class));
+		assertEquals(List.of(0, 1), jdbc.queryForList("""
+				SELECT f.field_order FROM sense_field f JOIN sense s ON s.id = f.sense_id
+				WHERE s.ent_seq = 1000004 ORDER BY f.field_order""", Integer.class));
 	}
 
 	@Test
