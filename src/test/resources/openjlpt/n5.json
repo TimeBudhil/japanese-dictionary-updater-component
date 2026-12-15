@@ -1,0 +1,70 @@
+[
+  {
+    "id": "ada066edfd",
+    "word": "会う",
+    "reading": "あう",
+    "romaji": "au",
+    "meanings": [
+      "to meet"
+    ],
+    "level": "N5",
+    "pos": [
+      "v5u",
+      "vi"
+    ],
+    "jmdict_id": 1198180,
+    "examples": [
+      {
+        "ja": "もうスミスさんに会われましたね。",
+        "furigana": "もうスミスさんに{会|あ}われましたね。",
+        "en": "You've met Mr. Smith already, haven't you?",
+        "tatoeba_id": 194412
+      }
+    ]
+  },
+  {
+    "id": "ebec658463",
+    "word": "青",
+    "reading": "あお",
+    "romaji": "ao",
+    "meanings": [
+      "blue"
+    ],
+    "level": "N5",
+    "pos": [
+      "n",
+      "adj-no"
+    ],
+    "jmdict_id": 1381380,
+    "examples": [
+      {
+        "ja": "信号が青に変わったわよ。",
+        "furigana": "{信号|しんごう}が{青|あお}に{変|か}わったわよ。",
+        "en": "The traffic light turned green.",
+        "tatoeba_id": 145720
+      }
+    ]
+  },
+  {
+    "id": "51a671ec17",
+    "word": "青い",
+    "reading": "あおい",
+    "romaji": "aoi",
+    "meanings": [
+      "blue"
+    ],
+    "level": "N5",
+    "pos": [
+      "adj-i"
+    ],
+    "jmdict_id": 1381390,
+    "examples": [
+      {
+        "ja": "お前はまだ「青い」な。",
+        "furigana": "お{前|まえ}はまだ「{青|あお}い」な。",
+        "en": "You're still green.",
+        "tatoeba_id": 226939
+      }
+    ]
+  }
+]

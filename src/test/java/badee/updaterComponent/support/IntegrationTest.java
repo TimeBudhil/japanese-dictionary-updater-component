@@ -68,6 +68,7 @@ public abstract class IntegrationTest {
 		registry.add("updater.jmdict.url", () -> fixtures.url("/JMdict_e.gz"));
 		registry.add("updater.jmnedict.url", () -> fixtures.url("/JMnedict.xml.gz"));
 		registry.add("updater.tatoeba.url", () -> fixtures.url("/examples.utf.gz"));
+		registry.add("updater.jlpt.base-url", () -> fixtures.url("/openjlpt"));
 		registry.add("updater.kanjidic2.url", () -> fixtures.url("/kanjidic2.xml.gz"));
 		registry.add("updater.radkfile.url", () -> fixtures.url("/radkfile.gz"));
 		registry.add("updater.kanjivg.releases-url", () -> fixtures.url("/KanjiVG/kanjivg/releases"));

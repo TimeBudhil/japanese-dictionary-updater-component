@@ -1,0 +1,55 @@
+[
+  {
+    "id": "42c4654587",
+    "word": "あいかわらず",
+    "reading": "あいかわらず",
+    "romaji": "aikawarazu",
+    "meanings": [
+      "as ever",
+      "as usual",
+      "the same"
+    ],
+    "level": "N2",
+    "pos": [
+      "adv",
+      "adj-no"
+    ],
+    "jmdict_id": 1401310,
+    "other_forms": [
+      "相変わらず"
+    ],
+    "examples": [
+      {
+        "ja": "君は相変わらず健康そうに見える。",
+        "furigana": "{君|きみ}は{相変|あいか}わらず{健康|けんこう}そうに{見|み}える。",
+        "en": "You look as healthy as ever.",
+        "tatoeba_id": 177085
+      }
+    ]
+  },
+  {
+    "id": "79169045a2",
+    "word": "アイデア",
+    "reading": "アイデア",
+    "romaji": "aidea",
+    "meanings": [
+      "idea"
+    ],
+    "level": "N2",
+    "pos": [
+      "n"
+    ],
+    "jmdict_id": 1014210,
+    "other_forms": [
+      "アイディア"
+    ],
+    "examples": [
+      {
+        "ja": "アイディアが足りないということはない。",
+        "furigana": "アイディアが{足|た}りないということはない。",
+        "en": "There is no shortage of ideas.",
+        "tatoeba_id": 234585
+      }
+    ]
+  }
+]

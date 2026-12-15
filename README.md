@@ -1,7 +1,7 @@
 # Updater (japanese-dictionary-updater-component)
 
 Downloads the open Japanese dictionary sources (JMdict, JMnedict, KanjiDic2, KanjiVG, RADKFILE,
-Tatoeba) on a schedule and keeps Postgres and Elasticsearch up to date. It is the only writer
+Tatoeba, OpenJLPT) on a schedule and keeps Postgres and Elasticsearch up to date. It is the only writer
 of the dictionary data. The read-only API that serves it lives in `../japanese-dictionary-services`.
 
 ## The docs
@@ -55,7 +55,7 @@ Profiles and properties: `src/main/resources/application*.properties`; env vars 
 | Admin API | `localhost:8081` (compose) or `localhost:8080` (`local`) | `Authorization: Bearer dev-token` |
 
 **Admin API**
-- `GET /admin/updates` lists the spoke ids: `jmdict`, `jmnedict`, `kanji`, `tatoeba`.
+- `GET /admin/updates` lists the spoke ids: `jlpt`, `jmdict`, `jmnedict`, `kanji`, `tatoeba`.
 - `POST /admin/updates` runs every spoke in the background (202).
 - `POST /admin/updates/{id}` runs one spoke (404 if the id is unknown).
 
@@ -81,3 +81,11 @@ See its README, "Full load".
 Add a new `src/main/resources/db/migration/V<n>__<description>.sql`. Never edit an applied one:
 Flyway checksums every file, comments included. Then, in the dictionary service, run
 `sh docker/generate-schema.sh` so its seed schema follows.
+
+## OpenJLPT pin
+
+The `jlpt` spoke fills `vocab_entry.jlpt` (1 = N1 to 5 = N5) from OpenJLPT, joined on `jmdict_id`.
+It is pinned to a **commit, not a release**: commit
+[`0d1d3410bec90bd4098a7c72de820543cb4f707c`](https://github.com/evanclan/OpenJLPT/commit/0d1d3410bec90bd4098a7c72de820543cb4f707c)
+(2026-10-02) of `evanclan/OpenJLPT`. The latest release, `v0.2.0`, has no `jmdict_id`; only `main` does.
+To move the pin, change `JlptFetcher.PINNED_BASE_URL` (or set `updater.jlpt.base-url`).
