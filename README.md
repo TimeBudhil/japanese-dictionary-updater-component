@@ -2,7 +2,7 @@
 
 Downloads the open Japanese dictionary sources (JMdict, JMnedict, KanjiDic2, KanjiVG, RADKFILE,
 Tatoeba, OpenJLPT) on a schedule and keeps Postgres and Elasticsearch up to date. It is the only writer
-of the dictionary data. The read-only API that serves it lives in `../japanese-dictionary-services`.
+of the dictionary data. Sources and licences: [`SOURCES.md`](SOURCES.md). The read-only API that serves it lives in `../japanese-dictionary-services`.
 
 ## The docs
 
